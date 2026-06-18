@@ -37,7 +37,7 @@ class SpaceMission(BaseModel):
             raise ValueError("Mission ID must start with 'M'")
         capcom = False
         for crewmemb in self.crew:
-            if crewmemb.rank == (Rank.captain or Rank.commander):
+            if crewmemb.rank in (Rank.captain, Rank.commander):
                 capcom = True
                 break
         if not capcom:
@@ -55,8 +55,98 @@ class SpaceMission(BaseModel):
                 raise ValueError("All crew members must be active")
         return self
 
+
 def demonstration() -> None:
-    
+    print("Space Mission Crew Validation")
+    print("=========================================")
+    print("Valid mission created:")
+    try:
+        valid_mission = SpaceMission(
+            mission_id="M2024_MARS",
+            mission_name="Mars Colony Establishment",
+            destination="Mars",
+            launch_date=datetime(2024, 6, 15),
+            duration_days=900,
+            crew=[
+                CrewMember(
+                    member_id="CM001",
+                    name="Sarah Connor",
+                    rank=Rank.commander,
+                    age=43,
+                    specialization="Mission Command",
+                    years_experience=19,
+                    is_active=True
+                ),
+                CrewMember(
+                    member_id="CM002",
+                    name="John Smith",
+                    rank=Rank.lieutenant,
+                    age=43,
+                    specialization="Navigation",
+                    years_experience=30,
+                    is_active=True
+                ),
+                CrewMember(
+                    member_id="CM003",
+                    name="Alice Johnson",
+                    rank=Rank.officer,
+                    age=35,
+                    specialization="Engineering",
+                    years_experience=15,
+                    is_active=True
+                )
+            ],
+            mission_status="planned",
+            budget_millions=2500.0
+        )
+        print(f"Mission: {valid_mission.mission_name}")
+        print(f"ID: {valid_mission.mission_id}")
+        print(f"Destination: {valid_mission.destination}")
+        print(f"Duration: {valid_mission.duration_days} days")
+        print(f"Budget: ${valid_mission.budget_millions}M")
+        print(f"Crew size: {len(valid_mission.crew)}")
+        print("Crew members:")
+        for member in valid_mission.crew:
+            print(f"- {member.name} ({member.rank.value})"
+                  f" - {member.specialization}")
+        print("\n=========================================")
+    except ValidationError as e:
+        print(f"Validation Error: {e}")
+
+    print("Expected validation error:")
+    try:
+        SpaceMission(
+            mission_id='M2024_EUROPA',
+            mission_name='Europa Colony Mission',
+            destination='Europa',
+            launch_date=datetime(2024, 2, 7),
+            duration_days=666,
+            crew=[
+                CrewMember(
+                    member_id="CM022",
+                    name="John Garcia",
+                    rank=Rank.cadet,
+                    age=46,
+                    specialization="Security",
+                    years_experience=25,
+                    is_active=True
+                ),
+                CrewMember(
+                    member_id="CM023",
+                    name="Michael Johnson",
+                    rank=Rank.officer,
+                    age=54,
+                    specialization="Research",
+                    years_experience=30,
+                    is_active=True
+                ),
+            ],
+            mission_status='planned',
+            budget_millions=4976.0
+        )
+    except ValidationError as e:
+        print(e.errors()[0]['msg'].removeprefix("Value error, "))
+
 
 if __name__ == "__main__":
     demonstration()

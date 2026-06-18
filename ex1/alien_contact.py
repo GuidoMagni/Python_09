@@ -21,7 +21,7 @@ class AlienContact(BaseModel):
     signal_strength: float = Field(ge=0.0, le=10.0)
     duration_minutes: int = Field(ge=1, le=1440)
     witness_count: int = Field(ge=1, le=100)
-    message_received: Optional[str] = Field(None, max_length=500)
+    message_received: Optional[str] = Field(default=None, max_length=500)
     is_verified: bool = False
 
     @model_validator(mode='after')
@@ -55,7 +55,7 @@ def demonstration() -> None:
             duration_minutes=45,
             witness_count=5,
             message_received='Greetings from Zeta Reticuli',
-            is_verified=True,
+            is_verified=True
         )
         print(f"ID: {valid_report.contact_id}")
         print(f"Type: {valid_report.contact_type.value}")

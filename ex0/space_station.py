@@ -11,7 +11,7 @@ class SpaceStation(BaseModel):
     oxygen_level: float = Field(ge=0.0, le=100.0)
     last_maintenance: datetime
     is_operational: bool = True
-    notes: Optional[str] = Field(None, max_length=200)
+    notes: Optional[str] = Field(default=None, max_length=200)
 
 
 def main() -> None:
@@ -19,16 +19,15 @@ def main() -> None:
     print("========================================")
     print("Valid station created:")
     try:
-        valid_data = {
-            "station_id": "ISS001",
-            "name": "International Space Station",
-            "crew_size": 6,
-            "power_level": 85.5,
-            "oxygen_level": 92.3,
-            "last_maintenance": "2026-06-15T10:00:00Z",
-            "is_operational": True
-        }
-        valid_station = SpaceStation(**valid_data)
+        valid_station = SpaceStation(
+            station_id="ISS001",
+            name="International Space Station",
+            crew_size=6,
+            power_level=85.5,
+            oxygen_level=92.3,
+            last_maintenance=datetime(2026, 6, 15, 10, 00, 00),
+            is_operational=True
+        )
         print(f"ID: {valid_station.station_id}")
         print(f"Name: {valid_station.name}")
         print(f"Crew: {valid_station.crew_size} people")
@@ -45,17 +44,16 @@ def main() -> None:
         print(f"Error creating valid station (this should not happen): {e}")
     print("========================================")
     print("Expected validation error:")
-    invalid_station_data = {
-        "station_id": "TOOLONG123456",
-        "name": "Test Station",
-        "crew_size": 25,
-        "power_level": 85.0,
-        "oxygen_level": 92.0,
-        "last_maintenance": "2024-01-15T10:30:00",
-        "is_operational": True
-        }
     try:
-        SpaceStation(**invalid_station_data)
+        SpaceStation(
+            station_id="TOOLONG123456",
+            name="Test Station",
+            crew_size=25,
+            power_level=85.0,
+            oxygen_level=92.0,
+            last_maintenance=datetime(2024, 1, 15, 10, 30, 00),
+            is_operational=True
+        )
         print("Invalid station created successfully (this should not happen).")
     except ValidationError as e:
         print(e.errors()[0]['msg'])

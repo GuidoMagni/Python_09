@@ -25,7 +25,7 @@ def main() -> None:
             crew_size=6,
             power_level=85.5,
             oxygen_level=92.3,
-            last_maintenance=datetime(2026, 6, 15, 10, 00, 00),
+            last_maintenance=datetime(2026, 6, 15, 2, 31, 7),
             is_operational=True
         )
         print(f"ID: {valid_station.station_id}")
@@ -33,12 +33,12 @@ def main() -> None:
         print(f"Crew: {valid_station.crew_size} people")
         print(f"Power: {valid_station.power_level:.1f}%")
         print(f"Oxygen: {valid_station.oxygen_level:.1f}%")
-        print(f"Status: {'Operational' if valid_station.
-                         is_operational else 'Maintenance'}")
+        print("Status: ", end="")
+        print('Operational' if valid_station.is_operational else 'Maintenance')
         if valid_station.notes:
             print(f"Notes: {valid_station.notes}")
-        # print(f"Last Maintenance: {valid_station.last_
-        # maintenance.strftime('%Y-%m-%d %H:%M:%S')}")
+        # print("Last Maintenance: ", end="")
+        # print(valid_station.last_maintenance)
         print()
     except ValidationError as e:
         print(f"Error creating valid station (this should not happen): {e}")
@@ -46,12 +46,12 @@ def main() -> None:
     print("Expected validation error:")
     try:
         SpaceStation(
-            station_id="TOOLONG123456",
+            station_id="dasuigds",
             name="Test Station",
             crew_size=25,
             power_level=85.0,
             oxygen_level=92.0,
-            last_maintenance=datetime(2024, 1, 15, 10, 30, 00),
+            last_maintenance=datetime(2024, 1, 15, 2, 12, 10),
             is_operational=True
         )
         print("Invalid station created successfully (this should not happen).")

@@ -65,7 +65,7 @@ def demonstration() -> None:
             mission_id="M2024_MARS",
             mission_name="Mars Colony Establishment",
             destination="Mars",
-            launch_date=datetime(2024, 6, 15),
+            launch_date=datetime(2024, 6, 15, 3, 5, 12),
             duration_days=900,
             crew=[
                 CrewMember(

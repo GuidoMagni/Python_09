@@ -1,5 +1,3 @@
-# @model_validator(mode=’after’)
-
 from datetime import datetime
 from typing import Optional
 from enum import Enum
